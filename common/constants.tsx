@@ -38,7 +38,7 @@ export const CONTACT_INFO = {
 
 export const PROJECTS: Project[] = [
   {
-    id: 2,
+    id: 0,
     title: 'Data Visualization Dashboard',
     description:
       'An interactive dashboard for visualizing complex datasets. Includes various chart types and filtering options to help users gain insights from their data.',
@@ -47,7 +47,7 @@ export const PROJECTS: Project[] = [
     liveUrl: '#',
   },
   {
-    id: 3,
+    id: 1,
     title: 'Tether',
     description:
       'A Kanban-style task management application with drag-and-drop functionality, user authentication, and real-time updates using AI for logically tracking changes and creating tickets.',
@@ -56,7 +56,7 @@ export const PROJECTS: Project[] = [
     liveUrl: 'https://tethermsft.web.app',
   },
   {
-    id: 4,
+    id: 2,
     title: 'Portfolio Website',
     description:
       'This very portfolio website, designed to be clean, modern, and fully responsive. A personal space to showcase my work and skills.',

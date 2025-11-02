@@ -17,7 +17,7 @@ const Home: React.FC = () => {
               Gurtaj Chhabra
             </h1>
             <p className="mx-auto max-w-[600px] text-slate-400 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-              World-class Senior Frontend Engineer with a passion for creating beautiful, functional, and user-centric web applications.
+              Accomplished Software Engineer with a passion for creating beautiful, functional, and user-centric web applications.
             </p>
           </div>
           <div className="flex flex-col sm:flex-row gap-2 justify-center mt-4">
