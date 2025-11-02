@@ -1,6 +1,7 @@
 import React from 'react';
 import { CONTACT_INFO } from '../constants';
-import { GitHubIcon, LinkedInIcon, EmailIcon } from './IconComponents';
+import { FaGithub, FaLinkedin } from 'react-icons/fa';
+import { MdEmail } from 'react-icons/md';
 
 const Footer: React.FC = () => {
   return (
@@ -14,7 +15,7 @@ const Footer: React.FC = () => {
             aria-label="GitHub"
             className="text-slate-400 hover:text-teal-400 transition-colors duration-300"
           >
-            <GitHubIcon className="h-6 w-6" />
+            <FaGithub className="h-6 w-6" />
           </a>
           <a
             href={CONTACT_INFO.linkedin}
@@ -23,17 +24,17 @@ const Footer: React.FC = () => {
             aria-label="LinkedIn"
             className="text-slate-400 hover:text-teal-400 transition-colors duration-300"
           >
-            <LinkedInIcon className="h-6 w-6" />
+            <FaLinkedin className="h-6 w-6" />
           </a>
           <a
             href={`mailto:${CONTACT_INFO.email}`}
             aria-label="Email"
             className="text-slate-400 hover:text-teal-400 transition-colors duration-300"
           >
-            <EmailIcon className="h-6 w-6" />
+            <MdEmail className="h-6 w-6" />
           </a>
         </div>
-        <p>&copy; {new Date().getFullYear()} John Doe. All rights reserved.</p>
+        <p>&copy; {new Date().getFullYear()} Gurtaj Chhabra. All rights reserved.</p>
       </div>
     </footer>
   );

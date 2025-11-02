@@ -1,24 +1,26 @@
 import React from 'react';
 import { CONTACT_INFO } from '../constants';
-import { EmailIcon, LinkedInIcon, GitHubIcon, DownloadIcon } from './IconComponents';
+import { MdEmail } from 'react-icons/md';
+import { FaLinkedin, FaGithub } from 'react-icons/fa';
+import { FiDownload } from 'react-icons/fi';
 
 const Contact: React.FC = () => {
   const contactMethods = [
     {
       name: 'Email',
-      icon: EmailIcon,
+      icon: MdEmail,
       value: CONTACT_INFO.email,
       href: `mailto:${CONTACT_INFO.email}`,
     },
     {
       name: 'LinkedIn',
-      icon: LinkedInIcon,
+      icon: FaLinkedin,
       value: 'gurtajchhabra',
       href: CONTACT_INFO.linkedin,
     },
     {
       name: 'GitHub',
-      icon: GitHubIcon,
+      icon: FaGithub,
       value: 'Darkthunder119',
       href: CONTACT_INFO.github,
     },
@@ -59,7 +61,7 @@ const Contact: React.FC = () => {
             rel="noopener noreferrer"
             className="inline-flex h-12 items-center justify-center rounded-md bg-teal-500 px-8 text-base font-medium text-white shadow transition-colors hover:bg-teal-600 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal-600"
           >
-            <DownloadIcon className="w-5 h-5 mr-2" />
+            <FiDownload className="w-5 h-5 mr-2" />
             Download My Resume
           </a>
         </div>

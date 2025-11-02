@@ -1,6 +1,8 @@
 import React from 'react';
 import type { Project } from '../types';
-import { GitHubIcon, ExternalLinkIcon } from './IconComponents';
+import { FaGithub } from 'react-icons/fa';
+import { FiExternalLink } from 'react-icons/fi';
+
 
 interface ProjectCardProps {
   project: Project;
@@ -30,7 +32,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
             rel="noopener noreferrer"
             className="text-slate-400 hover:text-teal-400 transition-colors duration-300 flex items-center gap-1"
           >
-            <ExternalLinkIcon className="w-5 h-5" />
+            <FiExternalLink className="w-5 h-5" />
             <span>Demo</span>
           </a>
           <a
@@ -39,7 +41,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
             rel="noopener noreferrer"
             className="text-slate-400 hover:text-teal-400 transition-colors duration-300 flex items-center gap-1"
           >
-            <GitHubIcon className="w-5 h-5" />
+            <FaGithub className="w-5 h-5" />
             <span>Code</span>
           </a>
         </div>

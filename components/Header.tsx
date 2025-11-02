@@ -1,7 +1,6 @@
-
 import React, { useState } from 'react';
 import { NavLink, Link } from 'react-router-dom';
-import { MenuIcon, CloseIcon } from './IconComponents';
+import { FiMenu, FiX } from 'react-icons/fi';
 
 const Header: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -26,7 +25,7 @@ const Header: React.FC = () => {
         <div className="flex items-center justify-between">
           <div className="flex items-center">
             <Link to="/" className="text-xl font-bold text-white">
-              John Doe
+              Gurtaj Chhabra
             </Link>
           </div>
           <div className="hidden md:block">
@@ -51,7 +50,7 @@ const Header: React.FC = () => {
               aria-expanded="false"
             >
               <span className="sr-only">Open main menu</span>
-              {isMenuOpen ? <CloseIcon className="block h-6 w-6" /> : <MenuIcon className="block h-6 w-6" />}
+              {isMenuOpen ? <FiX className="block h-6 w-6" /> : <FiMenu className="block h-6 w-6" />}
             </button>
           </div>
         </div>

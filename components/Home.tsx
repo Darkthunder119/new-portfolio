@@ -14,7 +14,7 @@ const Home: React.FC = () => {
               className="rounded-full w-32 h-32 mx-auto mb-4 border-4 border-teal-500 shadow-lg"
             />
             <h1 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl bg-clip-text text-transparent bg-gradient-to-r from-teal-400 to-blue-500">
-              John Doe
+              Gurtaj Chhabra
             </h1>
             <p className="mx-auto max-w-[600px] text-slate-400 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
               World-class Senior Frontend Engineer with a passion for creating beautiful, functional, and user-centric web applications.

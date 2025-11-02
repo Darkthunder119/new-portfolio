@@ -1,26 +1,31 @@
-
 import React from 'react';
 import {
-  ReactIcon,
-  TypeScriptIcon,
-  JavaScriptIcon,
-  NodeJsIcon,
-  TailwindCssIcon,
-  FigmaIcon,
-  GitIcon,
-  NextJsIcon
-} from './components/IconComponents';
+  SiReact,
+  SiTypescript,
+  SiJavascript,
+  SiPython,
+  SiSnowflake,
+  SiNextdotjs,
+  SiNodedotjs,
+  SiTailwindcss,
+  SiFigma,
+  SiGit,
+} from 'react-icons/si';
+import { FaDatabase } from 'react-icons/fa';
 import type { Project, Skill } from './types';
 
 export const SKILLS_LIST: Skill[] = [
-  { name: 'React', icon: ReactIcon },
-  { name: 'TypeScript', icon: TypeScriptIcon },
-  { name: 'JavaScript', icon: JavaScriptIcon },
-  { name: 'Next.js', icon: NextJsIcon },
-  { name: 'Node.js', icon: NodeJsIcon },
-  { name: 'Tailwind CSS', icon: TailwindCssIcon },
-  { name: 'Figma', icon: FigmaIcon },
-  { name: 'Git', icon: GitIcon },
+  { name: 'React', icon: SiReact },
+  { name: 'TypeScript', icon: SiTypescript },
+  { name: 'JavaScript', icon: SiJavascript },
+  { name: 'Python', icon: SiPython },
+  { name: 'SQL', icon: FaDatabase },
+  { name: 'Snowflake', icon: SiSnowflake },
+  { name: 'Next.js', icon: SiNextdotjs },
+  { name: 'Node.js', icon: SiNodedotjs },
+  { name: 'Tailwind CSS', icon: SiTailwindcss },
+  { name: 'Figma', icon: SiFigma },
+  { name: 'Git', icon: SiGit },
 ];
 
 export const CONTACT_INFO = {
