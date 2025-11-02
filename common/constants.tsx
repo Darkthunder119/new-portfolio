@@ -60,7 +60,7 @@ export const PROJECTS: Project[] = [
     title: 'Portfolio Website',
     description:
       'This very portfolio website, designed to be clean, modern, and fully responsive. A personal space to showcase my work and skills.',
-    imageUrl: 'https://picsum.photos/seed/project4/600/400',
+    imageUrl: '/images/portfolio_1-min.png',
     tags: ['React', 'TypeScript', 'Tailwind CSS', 'Vite'],
     liveUrl: '#',
   },

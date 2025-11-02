@@ -9,7 +9,7 @@ const Home: React.FC = () => {
         <div className="grid items-center justify-center gap-4 px-4 md:px-6">
           <div className="space-y-3">
             <img
-              src="https://picsum.photos/seed/avatar/200"
+              src="/images/gurtaj_1-min.jpg"
               alt="Profile"
               className="rounded-full w-32 h-32 mx-auto mb-4 border-4 border-teal-500 shadow-lg"
             />
