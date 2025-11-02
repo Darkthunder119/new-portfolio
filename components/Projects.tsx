@@ -1,5 +1,5 @@
 import React from 'react';
-import { PROJECTS } from '../constants';
+import { PROJECTS } from '../common/constants';
 import ProjectCard from './ProjectCard';
 
 const Projects: React.FC = () => {

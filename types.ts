@@ -7,7 +7,7 @@ export interface Project {
   imageUrl: string;
   tags: string[];
   liveUrl: string;
-  githubUrl: string;
+  githubUrl?: string;
 }
 
 export interface Skill {

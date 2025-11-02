@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { SKILLS_LIST } from '../constants';
+import { SKILLS_LIST } from '../common/constants';
 
 const Home: React.FC = () => {
   return (
