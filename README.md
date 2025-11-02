@@ -1,5 +1,3 @@
-# Run and deploy your Portfolio App created with Gemini
-
 ## Run Locally
 
 **Prerequisites:**  Node.js
