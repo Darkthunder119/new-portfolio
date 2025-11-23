@@ -10,6 +10,7 @@ import {
   SiTailwindcss,
   SiFigma,
   SiGit,
+  SiFastapi,
 } from 'react-icons/si';
 import { FaDatabase } from 'react-icons/fa';
 import type { Project, Skill } from '../types';
@@ -26,6 +27,7 @@ export const SKILLS_LIST: Skill[] = [
   { name: 'Tailwind CSS', icon: SiTailwindcss },
   { name: 'Figma', icon: SiFigma },
   { name: 'Git', icon: SiGit },
+  {name: 'FastAPI', icon: SiFastapi},
 ];
 
 export const CONTACT_INFO = {
@@ -42,9 +44,9 @@ export const PROJECTS: Project[] = [
     title: 'Full Stack Booking Platform',
     description:
       'A medical appointment booking platform where users and doctors can book and view appointments. The app uses PostgreSQL for the database, FastAPI for the backend, and Next.js for the frontend.',
-    imageUrl: 'https://picsum.photos/seed/project2/600/400',
+    imageUrl: '/images/gurtaj_2-min.png',
     tags: ['Next.js', 'TypeScript', 'FastAPI', 'PostgreSQL'],
-    liveUrl: '#',
+    liveUrl: 'https://decoda-booking.vercel.app',
   },
   {
     id: 1,
