@@ -34,7 +34,9 @@ const Footer: React.FC = () => {
             <MdEmail className="h-6 w-6" />
           </a>
         </div>
-        <p>&copy; {new Date().getFullYear()} Gurtaj Chhabra. All rights reserved.</p>
+        <p>
+          &copy; {new Date().getFullYear()} Gurtaj Chhabra. All rights reserved.
+        </p>
       </div>
     </footer>
   );

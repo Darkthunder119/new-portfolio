@@ -1,9 +1,8 @@
 ## Run Locally
 
-**Prerequisites:**  Node.js
-
+**Prerequisites:** Node.js
 
 1. Install dependencies:
    `pnpm install`
-3. Run the app:
+2. Run the app:
    `pnpm run dev`

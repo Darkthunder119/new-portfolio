@@ -39,11 +39,11 @@ export const CONTACT_INFO = {
 export const PROJECTS: Project[] = [
   {
     id: 0,
-    title: 'Data Visualization Dashboard',
+    title: 'Full Stack Booking Platform',
     description:
-      'An interactive dashboard for visualizing complex datasets. Includes various chart types and filtering options to help users gain insights from their data.',
+      'A medical appointment booking platform where users and doctors can book and view appointments. The app uses PostgreSQL for the database, FastAPI for the backend, and Next.js for the frontend.',
     imageUrl: 'https://picsum.photos/seed/project2/600/400',
-    tags: ['React', 'D3.js', 'Tailwind CSS', 'Firebase'],
+    tags: ['Next.js', 'TypeScript', 'FastAPI', 'PostgreSQL'],
     liveUrl: '#',
   },
   {

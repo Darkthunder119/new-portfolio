@@ -11,7 +11,7 @@ const Header: React.FC = () => {
         ? 'bg-teal-500 text-white'
         : 'text-slate-300 hover:bg-slate-700 hover:text-white'
     }`;
-  
+
   const mobileNavLinkClasses = ({ isActive }: { isActive: boolean }) =>
     `block px-3 py-2 rounded-md text-base font-medium transition-colors duration-300 ${
       isActive
@@ -50,7 +50,11 @@ const Header: React.FC = () => {
               aria-expanded="false"
             >
               <span className="sr-only">Open main menu</span>
-              {isMenuOpen ? <FiX className="block h-6 w-6" /> : <FiMenu className="block h-6 w-6" />}
+              {isMenuOpen ? (
+                <FiX className="block h-6 w-6" />
+              ) : (
+                <FiMenu className="block h-6 w-6" />
+              )}
             </button>
           </div>
         </div>
@@ -59,13 +63,25 @@ const Header: React.FC = () => {
       {isMenuOpen && (
         <div className="md:hidden" id="mobile-menu">
           <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-            <NavLink to="/" className={mobileNavLinkClasses} onClick={() => setIsMenuOpen(false)}>
+            <NavLink
+              to="/"
+              className={mobileNavLinkClasses}
+              onClick={() => setIsMenuOpen(false)}
+            >
               Home
             </NavLink>
-            <NavLink to="/projects" className={mobileNavLinkClasses} onClick={() => setIsMenuOpen(false)}>
+            <NavLink
+              to="/projects"
+              className={mobileNavLinkClasses}
+              onClick={() => setIsMenuOpen(false)}
+            >
               Projects
             </NavLink>
-            <NavLink to="/contact" className={mobileNavLinkClasses} onClick={() => setIsMenuOpen(false)}>
+            <NavLink
+              to="/contact"
+              className={mobileNavLinkClasses}
+              onClick={() => setIsMenuOpen(false)}
+            >
               Contact
             </NavLink>
           </div>

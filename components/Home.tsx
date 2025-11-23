@@ -17,7 +17,8 @@ const Home: React.FC = () => {
               Gurtaj Chhabra
             </h1>
             <p className="mx-auto max-w-[600px] text-slate-400 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-              Accomplished Software Engineer with a passion for creating beautiful, functional, and user-centric web applications.
+              Accomplished Software Engineer with a passion for creating
+              beautiful, functional, and user-centric web applications.
             </p>
           </div>
           <div className="flex flex-col sm:flex-row gap-2 justify-center mt-4">
@@ -39,12 +40,19 @@ const Home: React.FC = () => {
 
       <section className="w-full py-12 md:py-24 border-t border-slate-800">
         <div className="container mx-auto px-4 md:px-6">
-          <h2 className="text-3xl font-bold tracking-tighter text-center mb-10">My Skills</h2>
+          <h2 className="text-3xl font-bold tracking-tighter text-center mb-10">
+            My Skills
+          </h2>
           <div className="flex flex-wrap justify-center items-center gap-8">
             {SKILLS_LIST.map((skill) => (
-              <div key={skill.name} className="flex flex-col items-center gap-2 group">
+              <div
+                key={skill.name}
+                className="flex flex-col items-center gap-2 group"
+              >
                 <skill.icon className="w-12 h-12 text-slate-500 group-hover:text-teal-400 transition-colors duration-300" />
-                <span className="text-sm text-slate-400 group-hover:text-white transition-colors duration-300">{skill.name}</span>
+                <span className="text-sm text-slate-400 group-hover:text-white transition-colors duration-300">
+                  {skill.name}
+                </span>
               </div>
             ))}
           </div>
