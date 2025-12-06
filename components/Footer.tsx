@@ -15,7 +15,7 @@ const Footer: React.FC = () => {
             aria-label="GitHub"
             className="text-slate-400 hover:text-teal-400 transition-colors duration-300"
           >
-            <FaGithub className="h-6 w-6" />
+            <FaGithub size={24} />
           </a>
           <a
             href={CONTACT_INFO.linkedin}
@@ -24,14 +24,14 @@ const Footer: React.FC = () => {
             aria-label="LinkedIn"
             className="text-slate-400 hover:text-teal-400 transition-colors duration-300"
           >
-            <FaLinkedin className="h-6 w-6" />
+            <FaLinkedin size={24} />
           </a>
           <a
             href={`mailto:${CONTACT_INFO.email}`}
             aria-label="Email"
             className="text-slate-400 hover:text-teal-400 transition-colors duration-300"
           >
-            <MdEmail className="h-6 w-6" />
+            <MdEmail size={24} />
           </a>
         </div>
         <p>

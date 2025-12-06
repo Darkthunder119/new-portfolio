@@ -1,9 +1,21 @@
 import React, { useState } from 'react';
-import { NavLink, Link } from 'react-router-dom';
+import { NavLink, Link, useLocation } from 'react-router-dom';
 import { FiMenu, FiX } from 'react-icons/fi';
 
 const Header: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const location = useLocation();
+
+  const scrollToTopIfOnHome = () => {
+    try {
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (location.pathname === '/') {
+        window.scrollTo({ top: 0, left: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+      }
+    } catch (e) {
+      // ignore in non-browser environments
+    }
+  };
 
   const navLinkClasses = ({ isActive }: { isActive: boolean }) =>
     `px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300 ${
@@ -24,13 +36,13 @@ const Header: React.FC = () => {
       <nav className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center">
-            <Link to="/" className="text-xl font-bold text-white">
+            <Link to="/" onClick={scrollToTopIfOnHome} className="text-xl font-bold text-white">
               Gurtaj Chhabra
             </Link>
           </div>
           <div className="hidden md:block">
             <div className="ml-10 flex items-baseline space-x-4">
-              <NavLink to="/" className={navLinkClasses}>
+              <NavLink to="/" className={navLinkClasses} onClick={scrollToTopIfOnHome}>
                 Home
               </NavLink>
               <NavLink to="/projects" className={navLinkClasses}>
@@ -51,9 +63,9 @@ const Header: React.FC = () => {
             >
               <span className="sr-only">Open main menu</span>
               {isMenuOpen ? (
-                <FiX className="block h-6 w-6" />
+                <FiX size={24} />
               ) : (
-                <FiMenu className="block h-6 w-6" />
+                <FiMenu size={24} />
               )}
             </button>
           </div>
@@ -66,7 +78,10 @@ const Header: React.FC = () => {
             <NavLink
               to="/"
               className={mobileNavLinkClasses}
-              onClick={() => setIsMenuOpen(false)}
+              onClick={() => {
+                setIsMenuOpen(false);
+                scrollToTopIfOnHome();
+              }}
             >
               Home
             </NavLink>

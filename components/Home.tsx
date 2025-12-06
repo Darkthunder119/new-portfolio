@@ -1,11 +1,12 @@
-import React from 'react';
+import React, { useCallback } from 'react';
+import ToggleScrollButton from './ToggleScrollButton';
 import { Link } from 'react-router-dom';
 import { SKILLS_LIST } from '../common/constants';
 
 const Home: React.FC = () => {
   return (
     <div className="flex flex-col items-center text-center">
-      <section className="w-full py-12 md:py-24 lg:py-32">
+      <section className="w-full py-12 md:py-24 lg:py-32 relative">
         <div className="grid items-center justify-center gap-4 px-4 md:px-6">
           <div className="space-y-3">
             <img
@@ -35,10 +36,15 @@ const Home: React.FC = () => {
               Get in Touch
             </Link>
           </div>
+          {/* Scroll-down arrow to reveal skills section (bottom-center) */}
+          <div className="absolute left-1/2 bottom-6 transform -translate-x-1/2 z-10">
+            {/* Toggle arrow: points down when above skills, up when skills are visible */}
+            <ToggleScrollButton />
+          </div>
         </div>
       </section>
 
-      <section className="w-full py-12 md:py-24 border-t border-slate-800">
+      <section id="skills" className="w-full py-12 md:py-24 border-t border-slate-800">
         <div className="container mx-auto px-4 md:px-6">
           <h2 className="text-3xl font-bold tracking-tighter text-center mb-10">
             My Skills

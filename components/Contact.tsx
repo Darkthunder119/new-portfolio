@@ -44,9 +44,9 @@ const Contact: React.FC = () => {
               href={method.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center p-4 rounded-lg bg-slate-800/50 hover:bg-slate-800 transition-colors duration-300 w-full text-left"
+              className="flex gap-4 text-teal-400 items-center p-4 rounded-lg bg-slate-800/50 hover:bg-slate-800 transition-colors duration-300 w-full text-left"
             >
-              <method.icon className="w-8 h-8 text-teal-400 mr-4" />
+              <method.icon size={24} />
               <div>
                 <p className="font-semibold text-white">{method.name}</p>
                 <p className="text-slate-400">{method.value}</p>
@@ -60,9 +60,9 @@ const Contact: React.FC = () => {
             href={CONTACT_INFO.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-12 items-center justify-center rounded-md bg-teal-500 px-8 text-base font-medium text-white shadow transition-colors hover:bg-teal-600 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal-600"
+            className="inline-flex gap-2 h-12 items-center justify-center rounded-md bg-teal-500 px-8 text-base font-medium text-white shadow transition-colors hover:bg-teal-600 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal-600"
           >
-            <FiDownload className="w-5 h-5 mr-2" />
+            <FiDownload size={20} />
             Download My Resume
           </a>
         </div>
