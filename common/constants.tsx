@@ -1,4 +1,3 @@
-import React from 'react';
 import {
   SiReact,
   SiTypescript,
@@ -27,7 +26,7 @@ export const SKILLS_LIST: Skill[] = [
   { name: 'Tailwind CSS', icon: SiTailwindcss },
   { name: 'Figma', icon: SiFigma },
   { name: 'Git', icon: SiGit },
-  {name: 'FastAPI', icon: SiFastapi},
+  { name: 'FastAPI', icon: SiFastapi },
 ];
 
 export const CONTACT_INFO = {
@@ -35,7 +34,7 @@ export const CONTACT_INFO = {
   linkedin: 'https://linkedin.com/in/gurtajchhabra',
   github: 'https://github.com/Darkthunder119',
   resumeUrl:
-    'https://drive.google.com/uc?export=download&id=1MP6pTUYNrTs9ilP7vYDNVR9HY1Mx2_EZ'
+    'https://drive.google.com/uc?export=download&id=1TS2-iPbsi9ixz20hCG02_m16FZyUNvkV',
 };
 
 export const PROJECTS: Project[] = [
