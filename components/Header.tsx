@@ -8,9 +8,15 @@ const Header: React.FC = () => {
 
   const scrollToTopIfOnHome = () => {
     try {
-      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const prefersReduced = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+      ).matches;
       if (location.pathname === '/') {
-        window.scrollTo({ top: 0, left: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+        window.scrollTo({
+          top: 0,
+          left: 0,
+          behavior: prefersReduced ? 'auto' : 'smooth',
+        });
       }
     } catch (e) {
       // ignore in non-browser environments
@@ -36,13 +42,21 @@ const Header: React.FC = () => {
       <nav className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center">
-            <Link to="/" onClick={scrollToTopIfOnHome} className="text-xl font-bold text-white">
+            <Link
+              to="/"
+              onClick={scrollToTopIfOnHome}
+              className="text-xl font-bold text-white"
+            >
               Gurtaj Chhabra
             </Link>
           </div>
           <div className="hidden md:block">
-            <div className="ml-10 flex items-baseline space-x-4">
-              <NavLink to="/" className={navLinkClasses} onClick={scrollToTopIfOnHome}>
+            <div className="flex items-baseline">
+              <NavLink
+                to="/"
+                className={navLinkClasses}
+                onClick={scrollToTopIfOnHome}
+              >
                 Home
               </NavLink>
               <NavLink to="/projects" className={navLinkClasses}>
@@ -62,11 +76,7 @@ const Header: React.FC = () => {
               aria-expanded="false"
             >
               <span className="sr-only">Open main menu</span>
-              {isMenuOpen ? (
-                <FiX size={24} />
-              ) : (
-                <FiMenu size={24} />
-              )}
+              {isMenuOpen ? <FiX size={24} /> : <FiMenu size={24} />}
             </button>
           </div>
         </div>
