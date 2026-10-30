@@ -51,7 +51,7 @@ const Header: React.FC = () => {
             </Link>
           </div>
           <div className="hidden md:block">
-            <div className="flex items-baseline">
+            <div className="flex items-baseline gap 4">
               <NavLink
                 to="/"
                 className={navLinkClasses}
