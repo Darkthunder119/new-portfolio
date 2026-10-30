@@ -34,7 +34,7 @@ export const CONTACT_INFO = {
   linkedin: 'https://linkedin.com/in/gurtajchhabra',
   github: 'https://github.com/Darkthunder119',
   resumeUrl:
-    'https://drive.google.com/uc?export=download&id=1TS2-iPbsi9ixz20hCG02_m16FZyUNvkV',
+    'https://drive.google.com/file/d/1-OHs-mIKiKGdG0yst8nLDy4yd5SsvbSX/view?usp=sharing',
 };
 
 export const PROJECTS: Project[] = [
