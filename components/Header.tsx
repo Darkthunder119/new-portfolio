@@ -18,7 +18,7 @@ const Header: React.FC = () => {
   };
 
   const navLinkClasses = ({ isActive }: { isActive: boolean }) =>
-    `px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300 ${
+    `px-2 py-2 rounded-md text-sm font-medium transition-colors duration-300 ${
       isActive
         ? 'bg-teal-500 text-white'
         : 'text-slate-300 hover:bg-slate-700 hover:text-white'
