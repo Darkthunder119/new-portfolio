@@ -52,7 +52,7 @@ export const PROJECTS: Project[] = [
     title: 'Tether',
     description:
       'A Kanban-style task management application with drag-and-drop functionality, user authentication, and real-time updates using AI for logically tracking changes and creating tickets.',
-    imageUrl: 'https://picsum.photos/seed/project3/600/400',
+    imageUrl: '/images/gurtaj_2-min.png',
     tags: ['Next.js', 'TypeScript', 'GraphQL', 'MongoDB'],
     liveUrl: 'https://tethermsft.web.app',
   },
