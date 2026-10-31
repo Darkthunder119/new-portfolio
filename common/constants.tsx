@@ -40,12 +40,12 @@ export const CONTACT_INFO = {
 export const PROJECTS: Project[] = [
   {
     id: 0,
-    title: 'Full Stack Booking Platform',
+    title: 'SchedulEase - Full Stack Booking Platform',
     description:
-      'A medical appointment booking platform where users and doctors can book and view appointments. The app uses PostgreSQL for the database, FastAPI for the backend, and Next.js for the frontend.',
-    imageUrl: '/images/gurtaj_2-min.png',
+      'An appointment booking platform where users and clients can book and view appointments. The app uses PostgreSQL for the database, FastAPI for the backend, and Next.js for the frontend.',
+    imageUrl: '/images/gurtaj_1-mini.png',
     tags: ['Next.js', 'TypeScript', 'FastAPI', 'PostgreSQL'],
-    liveUrl: 'https://decoda-booking.vercel.app',
+    liveUrl: 'https://schedulease.zaphodigital.xyz/',
   },
   {
     id: 1,
