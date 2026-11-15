@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { usePrefersReducedMotion } from '../common/motion';
 
 const SPACING = 26;
 const BASE_RADIUS = 1.1;
@@ -14,6 +15,7 @@ const PEAK_ALPHA = 0.6;
  */
 export default function DotGrid() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const reduceMotion = usePrefersReducedMotion();
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -22,8 +24,6 @@ export default function DotGrid() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const reduceQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let reduce = reduceQuery.matches;
     let width = 0;
     let height = 0;
     let frame = 0;
@@ -45,7 +45,7 @@ export default function DotGrid() {
           const y = row * SPACING + SPACING / 2;
           let proximity = 0;
 
-          if (!reduce && intensity > 0.001) {
+          if (!reduceMotion && intensity > 0.001) {
             const distance = Math.hypot(x - eased.x, y - eased.y);
             if (distance < INFLUENCE) {
               const falloff = 1 - distance / INFLUENCE;
@@ -80,22 +80,8 @@ export default function DotGrid() {
       frame = window.requestAnimationFrame(tick);
     };
 
-    const start = () => {
-      window.cancelAnimationFrame(frame);
-      frame = 0;
-
-      if (reduce) {
-        draw();
-        return;
-      }
-
-      if (frame === 0 && (pointer.active || intensity > 0.001)) {
-        frame = window.requestAnimationFrame(tick);
-      }
-    };
-
     const wake = () => {
-      if (reduce || frame !== 0) return;
+      if (reduceMotion || frame !== 0) return;
       frame = window.requestAnimationFrame(tick);
     };
 
@@ -129,14 +115,12 @@ export default function DotGrid() {
       if (document.hidden) {
         window.cancelAnimationFrame(frame);
         frame = 0;
-      } else if (!reduce && !frame) {
+        return;
+      }
+
+      if (!reduceMotion && !frame && (pointer.active || intensity > 0.001)) {
         frame = window.requestAnimationFrame(tick);
       }
-    };
-
-    const onMotionPreferenceChange = () => {
-      reduce = reduceQuery.matches;
-      start();
     };
 
     window.addEventListener('resize', resize);
@@ -144,10 +128,8 @@ export default function DotGrid() {
     window.addEventListener('pointerleave', onPointerLeave);
     window.addEventListener('blur', onPointerLeave);
     document.addEventListener('visibilitychange', onVisibilityChange);
-    reduceQuery.addEventListener('change', onMotionPreferenceChange);
 
     resize();
-    start();
     draw();
 
     return () => {
@@ -157,9 +139,8 @@ export default function DotGrid() {
       window.removeEventListener('pointerleave', onPointerLeave);
       window.removeEventListener('blur', onPointerLeave);
       document.removeEventListener('visibilitychange', onVisibilityChange);
-      reduceQuery.removeEventListener('change', onMotionPreferenceChange);
     };
-  }, []);
+  }, [reduceMotion]);
 
   return (
     <canvas

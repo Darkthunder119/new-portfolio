@@ -1,31 +1,11 @@
-import { useRef } from 'react';
 import { CONTACT_INFO } from '../common/constants';
 import { MdEmail } from 'react-icons/md';
 import { FaLinkedin, FaGithub } from 'react-icons/fa';
 import { FiArrowUpRight } from 'react-icons/fi';
-import { gsap, useGSAP } from '../common/gsap';
-import { MOTION_OK, introPage, revealOnScroll } from '../common/animations';
+import { usePageMotion } from '../common/motion';
 
 const Contact = () => {
-  const root = useRef<HTMLDivElement>(null);
-
-  useGSAP(
-    () => {
-      const motion = gsap.matchMedia();
-
-      motion.add(
-        MOTION_OK,
-        () => {
-          introPage(root.current);
-          if (root.current) revealOnScroll(root.current);
-        },
-        root
-      );
-
-      return () => motion.revert();
-    },
-    { scope: root }
-  );
+  const root = usePageMotion<HTMLDivElement>();
 
   const contactMethods = [
     {

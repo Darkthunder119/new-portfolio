@@ -1,46 +1,64 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FiArrowUpRight, FiCheck, FiCopy } from 'react-icons/fi';
 import ToggleScrollButton from './ToggleScrollButton';
 import { CONTACT_INFO, PROJECTS, SKILLS_LIST } from '../common/constants';
-import { gsap, useGSAP } from '../common/gsap';
-import { MOTION_OK, revealOnScroll } from '../common/animations';
+import { gsap } from '../common/gsap';
+import {
+  MOTION,
+  usePageMotion,
+  usePrefersReducedMotion,
+} from '../common/motion';
 
 const Home = () => {
-  const root = useRef<HTMLDivElement>(null);
   const [copied, setCopied] = useState(false);
+  const prefersReducedMotion = usePrefersReducedMotion();
 
-  useGSAP(
-    () => {
-      const motion = gsap.matchMedia();
-
-      motion.add(
-        MOTION_OK,
-        () => {
-          const intro = gsap.timeline({
-            defaults: { ease: 'expo.out', duration: 1.1 },
-          });
-
-          intro
-            .from('.hero-meta', { autoAlpha: 0, y: 12, duration: 0.6 }, 0.05)
-            .from(
-              '.hero-line .line-inner',
-              { yPercent: 115, stagger: 0.08 },
-              0.15
-            )
-            .from('.hero-portrait', { scale: 0.94 }, 0.45)
-            .from('.hero-bio', { autoAlpha: 0, y: 14, duration: 0.7 }, 0.55)
-            .from('.hero-actions', { autoAlpha: 0, y: 12, duration: 0.6 }, 0.7);
-
-          if (root.current) revealOnScroll(root.current);
-        },
-        root
-      );
-
-      return () => motion.revert();
+  const root = usePageMotion<HTMLDivElement>({
+    intro: false,
+    animate: () => {
+      gsap
+        .timeline({
+          defaults: {
+            ease: MOTION.ease.expo,
+            duration: MOTION.duration.hero,
+          },
+        })
+        .from(
+          '.hero-meta',
+          {
+            autoAlpha: 0,
+            y: MOTION.hero.y,
+            duration: MOTION.duration.quick,
+          },
+          0.05
+        )
+        .from(
+          '.hero-line .line-inner',
+          { yPercent: 115, stagger: MOTION.hero.stagger },
+          0.15
+        )
+        .from('.hero-portrait', { scale: 0.94 }, 0.45)
+        .from(
+          '.hero-bio',
+          {
+            autoAlpha: 0,
+            y: MOTION.hero.y,
+            duration: MOTION.duration.page,
+          },
+          0.55
+        )
+        .from(
+          '.hero-actions',
+          {
+            autoAlpha: 0,
+            y: MOTION.hero.y,
+            duration: MOTION.duration.quick,
+          },
+          0.7
+        );
     },
-    { scope: root }
-  );
+  });
 
   useEffect(() => {
     if (!copied) return;
@@ -59,7 +77,7 @@ const Home = () => {
   };
 
   const pullTowardPointer = (event: React.PointerEvent<HTMLButtonElement>) => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (prefersReducedMotion) return;
 
     const button = event.currentTarget;
     const rect = button.getBoundingClientRect();

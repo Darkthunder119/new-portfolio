@@ -1,7 +1,6 @@
-import { useRef } from 'react';
 import { CONTACT_INFO } from '../common/constants';
-import { gsap, SplitText, useGSAP } from '../common/gsap';
-import { MOTION_OK } from '../common/animations';
+import { gsap, SplitText } from '../common/gsap';
+import { MOTION, usePageMotion } from '../common/motion';
 
 const SOCIALS = [
   { label: 'GitHub', href: CONTACT_INFO.github },
@@ -10,42 +9,31 @@ const SOCIALS = [
 ];
 
 const Footer = () => {
-  const root = useRef<HTMLElement>(null);
-  const nameRef = useRef<HTMLSpanElement>(null);
+  const root = usePageMotion<HTMLElement>({
+    intro: false,
+    reveal: false,
+    animate: (scope) => {
+      const name = scope.querySelector<HTMLElement>('.footer-name');
+      if (!name) return;
 
-  useGSAP(
-    () => {
-      const motion = gsap.matchMedia();
+      const split = SplitText.create(name, { type: 'chars' });
 
-      motion.add(
-        MOTION_OK,
-        () => {
-          if (!nameRef.current) return;
-
-          const split = SplitText.create(nameRef.current, { type: 'chars' });
-
-          gsap.from(split.chars, {
-            yPercent: 110,
-            autoAlpha: 0,
-            duration: 1,
-            ease: 'expo.out',
-            stagger: 0.02,
-            scrollTrigger: {
-              trigger: nameRef.current,
-              start: 'top 92%',
-              once: true,
-            },
-          });
-
-          return () => split.revert();
+      gsap.from(split.chars, {
+        yPercent: 110,
+        autoAlpha: 0,
+        duration: MOTION.duration.hero,
+        ease: MOTION.ease.expo,
+        stagger: MOTION.hero.charStagger,
+        scrollTrigger: {
+          trigger: name,
+          start: MOTION.reveal.start,
+          once: true,
         },
-        root
-      );
+      });
 
-      return () => motion.revert();
+      return () => split.revert();
     },
-    { scope: root }
-  );
+  });
 
   return (
     <footer ref={root} className="border-t border-hairline">
@@ -78,7 +66,7 @@ const Footer = () => {
         </div>
 
         <div className="mt-16 overflow-hidden">
-          <span ref={nameRef} className="footer-name block whitespace-nowrap">
+          <span className="footer-name block whitespace-nowrap">
             Gurtaj Chhabra
           </span>
         </div>

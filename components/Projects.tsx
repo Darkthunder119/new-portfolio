@@ -1,29 +1,9 @@
-import { useRef } from 'react';
 import { PROJECTS } from '../common/constants';
 import ProjectCard from './ProjectCard';
-import { gsap, useGSAP } from '../common/gsap';
-import { MOTION_OK, introPage, revealOnScroll } from '../common/animations';
+import { usePageMotion } from '../common/motion';
 
 const Projects = () => {
-  const root = useRef<HTMLDivElement>(null);
-
-  useGSAP(
-    () => {
-      const motion = gsap.matchMedia();
-
-      motion.add(
-        MOTION_OK,
-        () => {
-          introPage(root.current);
-          if (root.current) revealOnScroll(root.current);
-        },
-        root
-      );
-
-      return () => motion.revert();
-    },
-    { scope: root }
-  );
+  const root = usePageMotion<HTMLDivElement>();
 
   return (
     <section className="mx-auto max-w-6xl px-6 pb-24 pt-16 md:pt-24">
