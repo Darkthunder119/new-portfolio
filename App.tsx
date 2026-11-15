@@ -14,7 +14,6 @@ import { SpeedInsights } from '@vercel/speed-insights/react';
 const App = () => {
   const { pathname } = useLocation();
 
-  // Pages remount on navigation, so triggers must re-measure the new layout.
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => ScrollTrigger.refresh());
     return () => window.cancelAnimationFrame(frame);

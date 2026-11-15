@@ -70,7 +70,6 @@ export default function DotGrid() {
       intensity += ((pointer.active ? 1 : 0) - intensity) * 0.08;
       draw();
 
-      // Sleep once the field has settled so an idle page costs no frames.
       const settled = !pointer.active && intensity < 0.001;
       if (settled) {
         intensity = 0;

@@ -9,7 +9,6 @@ export default function ToggleScrollButton() {
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        // If the skills section is intersecting the viewport, we're not at the top
         setIsAtTop(!entry.isIntersecting);
       },
       { root: null, threshold: 0.2 }

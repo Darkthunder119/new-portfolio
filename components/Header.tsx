@@ -12,14 +12,10 @@ const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { pathname } = useLocation();
 
-  // Any navigation closes the menu, so it can't survive a route change.
   useEffect(() => {
     setIsMenuOpen(false);
   }, [pathname]);
 
-  // Runs on every nav click, including a tap on the route already open —
-  // otherwise the pathname never changes, the menu stays mounted, and the
-  // page keeps whichever scroll offset it had.
   const handleNavClick = () => {
     setIsMenuOpen(false);
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });

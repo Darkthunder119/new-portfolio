@@ -23,23 +23,14 @@ const Home = () => {
 
           intro
             .from('.hero-meta', { autoAlpha: 0, y: 12, duration: 0.6 }, 0.05)
-            .from('.hero-line .line-inner', { yPercent: 115, stagger: 0.08 }, 0.15)
-            // Scale only: nothing in the hero should be invisible unless its
-            // tween runs, otherwise a stalled ticker leaves a blank spot.
-            .from('.hero-portrait', { scale: 0.94 }, 0.45)
             .from(
-              '.hero-bio',
-              { autoAlpha: 0, y: 14, duration: 0.7 },
-              0.55
+              '.hero-line .line-inner',
+              { yPercent: 115, stagger: 0.08 },
+              0.15
             )
-            // One tween for the whole action row. Animating the buttons
-            // individually let the stagger leave them at different offsets,
-            // which reads as misalignment against the pill.
-            .from(
-              '.hero-actions',
-              { autoAlpha: 0, y: 12, duration: 0.6 },
-              0.7
-            );
+            .from('.hero-portrait', { scale: 0.94 }, 0.45)
+            .from('.hero-bio', { autoAlpha: 0, y: 14, duration: 0.7 }, 0.55)
+            .from('.hero-actions', { autoAlpha: 0, y: 12, duration: 0.6 }, 0.7);
 
           if (root.current) revealOnScroll(root.current);
         },
@@ -143,8 +134,10 @@ const Home = () => {
         </div>
       </section>
 
-      {/* scroll-mt keeps the section clear of the sticky pill nav. */}
-      <section id="skills" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-20">
+      <section
+        id="skills"
+        className="mx-auto max-w-6xl scroll-mt-24 px-6 py-20"
+      >
         <div className="flex items-baseline justify-between border-b border-hairline pb-4">
           <h2 className="meta-label">Toolkit</h2>
           <span className="meta-label">{SKILLS_LIST.length} technologies</span>
