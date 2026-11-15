@@ -36,7 +36,7 @@ const ProjectCard = ({ project, offset = false }: ProjectCardProps) => {
           </ul>
         </div>
 
-        {hasLiveSite ? (
+        {hasLiveSite && (
           <a
             href={project.liveUrl}
             target="_blank"
@@ -45,8 +45,6 @@ const ProjectCard = ({ project, offset = false }: ProjectCardProps) => {
           >
             View ↗
           </a>
-        ) : (
-          <span className="meta-label shrink-0">In progress</span>
         )}
       </div>
     </article>
