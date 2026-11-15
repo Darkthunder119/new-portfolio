@@ -12,5 +12,6 @@ export interface Project {
 
 export interface Skill {
   name: string;
+  category: string;
   icon: ComponentType<{ className?: string }>;
 }

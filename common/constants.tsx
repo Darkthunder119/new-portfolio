@@ -15,18 +15,18 @@ import { FaDatabase } from 'react-icons/fa';
 import type { Project, Skill } from '../types';
 
 export const SKILLS_LIST: Skill[] = [
-  { name: 'React', icon: SiReact },
-  { name: 'TypeScript', icon: SiTypescript },
-  { name: 'JavaScript', icon: SiJavascript },
-  { name: 'Python', icon: SiPython },
-  { name: 'SQL', icon: FaDatabase },
-  { name: 'Snowflake', icon: SiSnowflake },
-  { name: 'Next.js', icon: SiNextdotjs },
-  { name: 'Node.js', icon: SiNodedotjs },
-  { name: 'Tailwind CSS', icon: SiTailwindcss },
-  { name: 'Figma', icon: SiFigma },
-  { name: 'Git', icon: SiGit },
-  { name: 'FastAPI', icon: SiFastapi },
+  { name: 'React', category: 'Frontend', icon: SiReact },
+  { name: 'TypeScript', category: 'Language', icon: SiTypescript },
+  { name: 'JavaScript', category: 'Language', icon: SiJavascript },
+  { name: 'Python', category: 'Language', icon: SiPython },
+  { name: 'SQL', category: 'Data', icon: FaDatabase },
+  { name: 'Snowflake', category: 'Data', icon: SiSnowflake },
+  { name: 'Next.js', category: 'Framework', icon: SiNextdotjs },
+  { name: 'Node.js', category: 'Backend', icon: SiNodedotjs },
+  { name: 'Tailwind CSS', category: 'Styling', icon: SiTailwindcss },
+  { name: 'Figma', category: 'Design', icon: SiFigma },
+  { name: 'Git', category: 'Tooling', icon: SiGit },
+  { name: 'FastAPI', category: 'Backend', icon: SiFastapi },
 ];
 
 export const CONTACT_INFO = {

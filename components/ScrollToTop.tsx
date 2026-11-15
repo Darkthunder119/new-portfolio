@@ -25,10 +25,12 @@ export default function ScrollToTop(): null {
   }, []);
 
   useEffect(() => {
-    // Always scroll to top on pathname change (including initial load)
-    // Use instant jump to avoid race with browser restoration and to meet the user's expectation
+    // Always scroll to top on pathname change (including initial load).
+    // 'instant' overrides the CSS smooth behaviour: a smooth scroll started
+    // against the old page gets clamped when the new page's height differs,
+    // which left visitors stranded mid-page.
     try {
-      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     } catch (e) {
       window.scrollTo(0, 0);
     }
