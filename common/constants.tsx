@@ -65,4 +65,13 @@ export const PROJECTS: Project[] = [
     tags: ['React', 'TypeScript', 'Tailwind CSS', 'Vite'],
     liveUrl: '#',
   },
+  {
+    id: 3,
+    title: 'TideClock',
+    description:
+      'A Chrome extension that shows DeepSeek API peak and off-peak pricing at a glance — green when off-peak (half price), red when peak — with live rates, a 24-hour tide curve, and status uptime in your local timezone.',
+    imageUrl: '/images/tideclock-min.png',
+    tags: ['Chrome Extension', 'JavaScript', 'DeepSeek API', 'Manifest V3'],
+    liveUrl: '#',
+  },
 ];
