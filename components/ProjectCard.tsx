@@ -22,7 +22,7 @@ const ProjectCard = ({ project, offset = false }: ProjectCardProps) => {
           src={project.imageUrl}
           alt={project.title}
           loading="lazy"
-          className="aspect-[16/10] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+          className="aspect-[16/10] w-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.04]"
         />
       </div>
 
