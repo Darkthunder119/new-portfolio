@@ -8,11 +8,7 @@ const INFLUENCE = 160;
 const BASE_ALPHA = 0.14;
 const PEAK_ALPHA = 0.6;
 
-/**
- * Fixed, non-interactive canvas of dots. Each dot grows and darkens with the
- * cursor's proximity, eased in a rAF loop so the field trails rather than snaps.
- * Renders a single static frame when the user prefers reduced motion.
- */
+// Cursor-proximity dot field that trails smoothly; static when reduced motion is preferred.
 export default function DotGrid() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const reduceMotion = usePrefersReducedMotion();

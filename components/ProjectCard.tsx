@@ -6,7 +6,14 @@ interface ProjectCardProps {
 }
 
 const ProjectCard = ({ project, offset = false }: ProjectCardProps) => {
-  const hasLiveSite = project.liveUrl !== '#';
+  const links = [
+    ...(project.liveUrl !== '#'
+      ? [{ href: project.liveUrl, label: 'View' }]
+      : []),
+    ...(project.githubUrl
+      ? [{ href: project.githubUrl, label: 'GitHub' }]
+      : []),
+  ];
 
   return (
     <article data-reveal className={`group ${offset ? 'md:mt-24' : ''}`}>
@@ -36,16 +43,19 @@ const ProjectCard = ({ project, offset = false }: ProjectCardProps) => {
           </ul>
         </div>
 
-        {hasLiveSite && (
-          <a
-            href={project.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="link-underline shrink-0 text-sm"
-          >
-            View ↗
-          </a>
-        )}
+        <div className="flex shrink-0 flex-col items-end gap-2">
+          {links.map((link) => (
+            <a
+              key={link.label}
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link-underline text-sm"
+            >
+              {link.label} ↗
+            </a>
+          ))}
+        </div>
       </div>
     </article>
   );
