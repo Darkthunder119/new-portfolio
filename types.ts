@@ -7,6 +7,7 @@ export interface Project {
   imageUrl: string;
   tags: string[];
   liveUrl: string;
+  liveLabel?: string;
   githubUrl?: string;
 }
 

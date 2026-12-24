@@ -8,7 +8,7 @@ interface ProjectCardProps {
 const ProjectCard = ({ project, offset = false }: ProjectCardProps) => {
   const links = [
     ...(project.liveUrl !== '#'
-      ? [{ href: project.liveUrl, label: 'View' }]
+      ? [{ href: project.liveUrl, label: project.liveLabel ?? 'View' }]
       : []),
     ...(project.githubUrl
       ? [{ href: project.githubUrl, label: 'GitHub' }]

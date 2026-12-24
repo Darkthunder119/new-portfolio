@@ -74,5 +74,6 @@ export const PROJECTS: Project[] = [
     tags: ['Chrome Extension', 'JavaScript', 'DeepSeek API', 'Manifest V3'],
     liveUrl:
       'https://chromewebstore.google.com/detail/edglfljbllnfhbjgjjfjocmefgfkpmne',
+    liveLabel: 'Chrome Web Store',
   },
 ];
