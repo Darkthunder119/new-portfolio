@@ -3,6 +3,9 @@
   "private": true,
   "version": "1.0.1",
   "type": "module",
+  "engines": {
+    "pnpm": ">=12.26.0"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
