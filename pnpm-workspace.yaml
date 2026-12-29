@@ -1,0 +1,7 @@
+allowBuilds:
+  esbuild: true
+
+overrides:
+  browserslist: 4.28.7
+  rollup: 4.59.0
+  source-map-js: 1.2.2
