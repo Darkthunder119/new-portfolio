@@ -34,7 +34,7 @@ export const CONTACT_INFO = {
   linkedin: 'https://linkedin.com/in/gurtajchhabra',
   github: 'https://github.com/Darkthunder119',
   resumeUrl:
-    'https://drive.google.com/uc?export=download&id=1-OHs-mIKiKGdG0yst8nLDy4yd5SsvbSX',
+    'https://drive.google.com/uc?export=download&id=1y_VGExBsOIKxmytsYl1IGdWfQrVLR5IY',
 };
 
 export const PROJECTS: Project[] = [
@@ -54,7 +54,7 @@ export const PROJECTS: Project[] = [
       'A Kanban-style task management application with drag-and-drop functionality, user authentication, and real-time updates using AI for logically tracking changes and creating tickets.',
     imageUrl: '/images/gurtaj_2-min.png',
     tags: ['Next.js', 'TypeScript', 'GraphQL', 'MongoDB'],
-    liveUrl: 'https://tethermsft.web.app',
+    liveUrl: 'https://gettethered.app/',
   },
   {
     id: 2,
