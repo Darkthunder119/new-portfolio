@@ -40,12 +40,12 @@ export const CONTACT_INFO = {
 export const PROJECTS: Project[] = [
   {
     id: 0,
-    title: 'SchedulEase - Full Stack Booking Platform',
+    title: 'Schedule by SocialFloor',
     description:
       'An appointment booking platform where users and clients can book and view appointments. The app uses PostgreSQL for the database, FastAPI for the backend, and Next.js for the frontend.',
-    imageUrl: '/images/gurtaj_1-mini.png',
+    imageUrl: '/images/schedule-min.png',
     tags: ['Next.js', 'TypeScript', 'FastAPI', 'PostgreSQL'],
-    liveUrl: 'https://schedulease.zaphodigital.xyz/',
+    liveUrl: 'https://schedule.socialfloor.app/',
   },
   {
     id: 1,
